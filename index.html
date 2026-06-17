@@ -1,0 +1,505 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Harish Veeramani K — Portfolio</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@300;400;500&family=DM+Serif+Display:ital@0;1&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --bg: #ffffff;
+      --bg2: #f7f7f5;
+      --text: #1a1a18;
+      --text2: #5a5a54;
+      --text3: #9a9a94;
+      --border: rgba(0,0,0,0.10);
+      --border2: rgba(0,0,0,0.18);
+      --green: #1D9E75;
+      --green-light: #E1F5EE;
+      --green-mid: #5DCAA5;
+      --green-dark: #0F6E56;
+      --radius: 12px;
+      --radius-sm: 8px;
+    }
+
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #1a1a18;
+        --bg2: #242421;
+        --text: #f0efe8;
+        --text2: #a8a89e;
+        --text3: #68685e;
+        --border: rgba(255,255,255,0.09);
+        --border2: rgba(255,255,255,0.16);
+        --green: #5DCAA5;
+        --green-light: #04342C;
+        --green-mid: #0F6E56;
+        --green-dark: #9FE1CB;
+      }
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'DM Sans', sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.7;
+      font-size: 16px;
+      min-height: 100vh;
+    }
+
+    /* ── Layout ── */
+    .container {
+      max-width: 720px;
+      margin: 0 auto;
+      padding: 3rem 2rem 5rem;
+    }
+
+    /* ── Nav ── */
+    nav {
+      position: sticky;
+      top: 0;
+      background: var(--bg);
+      border-bottom: 0.5px solid var(--border);
+      z-index: 100;
+      padding: 0.75rem 2rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .nav-name {
+      font-size: 14px;
+      font-weight: 500;
+      color: var(--text);
+      text-decoration: none;
+    }
+    .nav-links { display: flex; gap: 1.5rem; }
+    .nav-links a {
+      font-size: 13px;
+      color: var(--text2);
+      text-decoration: none;
+      transition: color 0.15s;
+    }
+    .nav-links a:hover { color: var(--green); }
+
+    /* ── Hero ── */
+    .hero { margin-bottom: 3.5rem; padding-top: 1rem; }
+    .eyebrow {
+      font-size: 11px;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--text3);
+      margin-bottom: 0.6rem;
+    }
+    .hero-name {
+      font-family: 'DM Serif Display', serif;
+      font-size: 52px;
+      line-height: 1.05;
+      font-weight: 400;
+      margin-bottom: 0.85rem;
+      color: var(--text);
+    }
+    .hero-name em { font-style: italic; color: var(--green); }
+    .hero-tagline {
+      font-size: 17px;
+      color: var(--text2);
+      line-height: 1.75;
+      max-width: 500px;
+      margin-bottom: 1.5rem;
+    }
+    .hero-links { display: flex; gap: 1.25rem; flex-wrap: wrap; }
+    .hero-links a {
+      font-size: 13px;
+      color: var(--text2);
+      text-decoration: none;
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      border-bottom: 0.5px solid var(--border2);
+      padding-bottom: 1px;
+      transition: color 0.15s, border-color 0.15s;
+    }
+    .hero-links a:hover { color: var(--green); border-color: var(--green); }
+    .hero-links svg { width: 14px; height: 14px; stroke: currentColor; fill: none; stroke-width: 1.8; }
+
+    /* ── Divider ── */
+    .divider {
+      height: 0.5px;
+      background: var(--border);
+      margin: 2.25rem 0;
+    }
+
+    /* ── Section label ── */
+    .section-label {
+      font-size: 11px;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--text3);
+      margin-bottom: 1.4rem;
+    }
+
+    /* ── About ── */
+    .about-text {
+      font-size: 16px;
+      line-height: 1.8;
+      color: var(--text2);
+      max-width: 580px;
+    }
+
+    /* ── Skills ── */
+    .skills-grid { display: flex; flex-direction: column; gap: 12px; }
+    .skill-row { display: flex; gap: 1rem; align-items: flex-start; }
+    .skill-cat {
+      font-size: 12px;
+      color: var(--text3);
+      min-width: 96px;
+      padding-top: 4px;
+      flex-shrink: 0;
+    }
+    .skill-tags { display: flex; flex-wrap: wrap; gap: 6px; }
+    .tag {
+      font-size: 12px;
+      padding: 3px 11px;
+      border-radius: 99px;
+      border: 0.5px solid var(--border2);
+      color: var(--text2);
+      background: var(--bg2);
+    }
+
+    /* ── Projects ── */
+    .projects { display: flex; flex-direction: column; gap: 1.25rem; }
+    .project-card {
+      padding: 1.25rem 1.4rem;
+      border: 0.5px solid var(--border);
+      border-radius: var(--radius);
+      background: var(--bg);
+      transition: border-color 0.2s;
+    }
+    .project-card:hover { border-color: var(--border2); }
+    .project-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 12px;
+      margin-bottom: 0.65rem;
+    }
+    .project-title { font-size: 15px; font-weight: 500; color: var(--text); }
+    .project-duration { font-size: 11px; color: var(--text3); white-space: nowrap; padding-top: 2px; }
+    .project-desc {
+      font-size: 13px;
+      color: var(--text2);
+      line-height: 1.7;
+      margin-bottom: 0.85rem;
+    }
+    .project-tech { display: flex; flex-wrap: wrap; gap: 5px; }
+    .tech-pill {
+      font-size: 11px;
+      padding: 2px 9px;
+      border-radius: 99px;
+      background: var(--green-light);
+      color: var(--green-dark);
+      border: 0.5px solid var(--green-mid);
+    }
+
+    /* ── Experience timeline ── */
+    .exp-item { display: flex; gap: 1rem; }
+    .exp-dot-col { display: flex; flex-direction: column; align-items: center; padding-top: 5px; }
+    .exp-dot {
+      width: 8px; height: 8px;
+      border-radius: 50%;
+      background: var(--green);
+      flex-shrink: 0;
+    }
+    .exp-line { width: 1px; flex: 1; background: var(--border); margin-top: 6px; }
+    .exp-content { padding-bottom: 1.75rem; flex: 1; }
+    .exp-role { font-size: 15px; font-weight: 500; color: var(--text); }
+    .exp-org { font-size: 13px; color: var(--text2); margin-bottom: 2px; }
+    .exp-period { font-size: 11px; color: var(--text3); margin-bottom: 0.5rem; }
+    .exp-desc { font-size: 13px; color: var(--text2); line-height: 1.7; }
+
+    /* ── Education ── */
+    .edu-item { margin-bottom: 1.4rem; }
+    .edu-item:last-child { margin-bottom: 0; }
+    .edu-degree { font-size: 15px; font-weight: 500; color: var(--text); }
+    .edu-school { font-size: 13px; color: var(--text2); }
+    .edu-year { font-size: 11px; color: var(--text3); margin-top: 2px; }
+
+    /* ── Certifications ── */
+    .certs { display: flex; flex-wrap: wrap; gap: 8px; }
+    .cert-badge {
+      font-size: 12px;
+      padding: 6px 13px;
+      border-radius: var(--radius-sm);
+      border: 0.5px solid var(--border2);
+      color: var(--text2);
+      background: var(--bg2);
+      display: flex;
+      align-items: center;
+      gap: 7px;
+    }
+    .cert-icon {
+      width: 14px; height: 14px;
+      stroke: var(--green);
+      fill: none;
+      stroke-width: 1.8;
+      flex-shrink: 0;
+    }
+
+    /* ── Footer ── */
+    footer {
+      margin-top: 3rem;
+      padding-top: 1.5rem;
+      border-top: 0.5px solid var(--border);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+    }
+    .footer-left { font-size: 12px; color: var(--text3); }
+    .footer-links { display: flex; gap: 1rem; }
+    .footer-links a {
+      font-size: 12px;
+      color: var(--text3);
+      text-decoration: none;
+      transition: color 0.15s;
+    }
+    .footer-links a:hover { color: var(--green); }
+
+    /* ── Responsive ── */
+    @media (max-width: 600px) {
+      .hero-name { font-size: 38px; }
+      .container { padding: 2rem 1.25rem 4rem; }
+      nav { padding: 0.75rem 1.25rem; }
+      .nav-links { display: none; }
+      .skill-row { flex-direction: column; gap: 6px; }
+      .skill-cat { min-width: auto; }
+      footer { flex-direction: column; align-items: flex-start; }
+    }
+  </style>
+</head>
+<body>
+
+<nav>
+  <a href="#" class="nav-name">Harish Veeramani K</a>
+  <div class="nav-links">
+    <a href="#about">About</a>
+    <a href="#projects">Projects</a>
+    <a href="#experience">Experience</a>
+    <a href="#education">Education</a>
+  </div>
+</nav>
+
+<div class="container">
+
+  <!-- Hero -->
+  <section class="hero" id="top">
+    <div style="display:flex; align-items:center; gap:2rem; margin-bottom:1.5rem; flex-wrap:wrap;">
+      <img src="photo.jpeg" alt="Harish Veeramani K"
+        style="width:100px; height:100px; border-radius:50%;
+               object-fit:cover; object-position:center top;
+               border: 2px solid var(--green);" />
+      <div>
+        <p class="eyebrow">Portfolio</p>
+        <h1 class="hero-name">Harish <em>Veeramani</em> K</h1>
+      </div>
+    </div>
+    <p class="hero-tagline">Data analyst and full-stack developer turning raw numbers into dashboards people actually use — currently in my final year at National Engineering College.</p>
+    <div class="hero-links">
+      <a href="mailto:harishveeramanik2005@gmail.com">
+        <svg viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m2 7 10 7 10-7"/></svg>
+        harishveeramanik2005@gmail.com
+      </a>
+      <a href="https://www.linkedin.com/in/harish-veeramani-2b0965320" target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/></svg>
+        LinkedIn
+      </a>
+      <a href="https://github.com/2312019" target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"/></svg>
+        GitHub
+      </a>
+      <a href="tel:+917339269261">
+        <svg viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.69 12a19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 3.6 1.27h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L7.91 8.91a16 16 0 0 0 6 6l.91-.91a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 21.73 16.92z"/></svg>
+        +91 73392 69261
+      </a>
+    </div>
+  </section>
+
+  <div class="divider"></div>
+
+  <!-- About -->
+  <section id="about">
+    <p class="section-label">About</p>
+    <p class="about-text">I like finding the story inside a dataset. Whether it's a retail sales pipeline or a live dashboard, I care about making the output readable for someone who doesn't think in SQL. I'm also building full-stack projects on the side — currently working on a client-facing e-commerce site in React and Node.js.</p>
+  </section>
+
+  <div class="divider"></div>
+
+  <!-- Skills -->
+  <section id="skills">
+    <p class="section-label">Skills</p>
+    <div class="skills-grid">
+      <div class="skill-row">
+        <span class="skill-cat">Languages</span>
+        <div class="skill-tags">
+          <span class="tag">Python</span><span class="tag">SQL</span><span class="tag">Java</span><span class="tag">C++</span>
+        </div>
+      </div>
+      <div class="skill-row">
+        <span class="skill-cat">Analytics</span>
+        <div class="skill-tags">
+          <span class="tag">Power BI</span><span class="tag">Tableau</span><span class="tag">Excel</span><span class="tag">DAX</span><span class="tag">EDA</span>
+        </div>
+      </div>
+      <div class="skill-row">
+        <span class="skill-cat">Web dev</span>
+        <div class="skill-tags">
+          <span class="tag">React</span><span class="tag">Node.js</span><span class="tag">MongoDB</span>
+        </div>
+      </div>
+      <div class="skill-row">
+        <span class="skill-cat">Libraries</span>
+        <div class="skill-tags">
+          <span class="tag">Pandas</span><span class="tag">NumPy</span><span class="tag">Matplotlib</span><span class="tag">Seaborn</span>
+        </div>
+      </div>
+      <div class="skill-row">
+        <span class="skill-cat">Databases</span>
+        <div class="skill-tags">
+          <span class="tag">MySQL</span><span class="tag">PostgreSQL</span><span class="tag">SQLite</span>
+        </div>
+      </div>
+      <div class="skill-row">
+        <span class="skill-cat">Tools</span>
+        <div class="skill-tags">
+          <span class="tag">Git</span><span class="tag">GitHub</span><span class="tag">VS Code</span><span class="tag">Jupyter</span><span class="tag">Google Colab</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="divider"></div>
+
+  <!-- Projects -->
+  <section id="projects">
+    <p class="section-label">Projects</p>
+    <div class="projects">
+      <div class="project-card">
+        <div class="project-header">
+          <span class="project-title">Real-Time Retail Sales Intelligence Platform</span>
+          <span class="project-duration">3 months</span>
+        </div>
+        <p class="project-desc">Built a retail analytics platform that ingests live sales data and surfaces business insights through automated reports. Created dashboards tracking sales, revenue, inventory, and customer trends — the goal was to make performance visible without needing to write a query.</p>
+        <div class="project-tech">
+          <span class="tech-pill">Python</span>
+          <span class="tech-pill">SQL</span>
+          <span class="tech-pill">Power BI</span>
+        </div>
+      </div>
+      <div class="project-card">
+        <div class="project-header">
+          <span class="project-title">Interactive Sales Dashboard</span>
+          <span class="project-duration">2 months</span>
+        </div>
+        <p class="project-desc">Designed a Power BI dashboard to visualize total sales, monthly trends, orders, and top-performing products. Used DAX for KPI calculations and built slicers for year/month filtering — treemaps and bar charts for the parts where pattern recognition matters.</p>
+        <div class="project-tech">
+          <span class="tech-pill">Power BI</span>
+          <span class="tech-pill">Excel</span>
+          <span class="tech-pill">DAX</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="divider"></div>
+
+  <!-- Experience -->
+  <section id="experience">
+    <p class="section-label">Experience</p>
+    <div>
+      <div class="exp-item">
+        <div class="exp-dot-col">
+          <div class="exp-dot"></div>
+          <div class="exp-line"></div>
+        </div>
+        <div class="exp-content">
+          <p class="exp-role">Data Science Intern</p>
+          <p class="exp-org">Prodigy InfoTech</p>
+          <p class="exp-period">2024</p>
+          <p class="exp-desc">Worked on data cleaning, exploratory analysis, and visualization tasks using Python. Gained hands-on experience turning messy datasets into structured outputs ready for reporting.</p>
+        </div>
+      </div>
+      <div class="exp-item">
+        <div class="exp-dot-col">
+          <div class="exp-dot"></div>
+        </div>
+        <div class="exp-content">
+          <p class="exp-role">Volunteer — National Cadet Corps (NCC)</p>
+          <p class="exp-org">National Engineering College</p>
+          <p class="exp-period">2023 – present</p>
+          <p class="exp-desc">Active volunteer in community service events and camps — taught me more about working under pressure and coordinating with people than any classroom did.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="divider"></div>
+
+  <!-- Education -->
+  <section id="education">
+    <p class="section-label">Education</p>
+    <div class="edu-item">
+      <p class="edu-degree">BE in Computer Science &amp; Engineering</p>
+      <p class="edu-school">National Engineering College, Kovilpatti</p>
+      <p class="edu-year">Aug 2023 – May 2027</p>
+    </div>
+    <div class="edu-item">
+      <p class="edu-degree">Higher Secondary (Class XII)</p>
+      <p class="edu-school">KCAD C.G Matriculation Higher Secondary School, Sattur</p>
+      <p class="edu-year">Jun 2022 – Apr 2023</p>
+    </div>
+  </section>
+
+  <div class="divider"></div>
+
+  <!-- Certifications -->
+  <section id="certifications">
+    <p class="section-label">Certifications</p>
+    <div class="certs">
+      <div class="cert-badge">
+        <svg class="cert-icon" viewBox="0 0 24 24"><circle cx="12" cy="8" r="6"/><path d="M15.477 12.89 17 22l-5-3-5 3 1.523-9.11"/></svg>
+        Data Analytics with Python — NPTEL
+      </div>
+      <div class="cert-badge">
+        <svg class="cert-icon" viewBox="0 0 24 24"><circle cx="12" cy="8" r="6"/><path d="M15.477 12.89 17 22l-5-3-5 3 1.523-9.11"/></svg>
+        MongoDB Basics — MongoDB University
+      </div>
+      <div class="cert-badge">
+        <svg class="cert-icon" viewBox="0 0 24 24"><circle cx="12" cy="8" r="6"/><path d="M15.477 12.89 17 22l-5-3-5 3 1.523-9.11"/></svg>
+        Cloud Computing — NPTEL
+      </div>
+      <div class="cert-badge">
+        <svg class="cert-icon" viewBox="0 0 24 24"><circle cx="12" cy="8" r="6"/><path d="M15.477 12.89 17 22l-5-3-5 3 1.523-9.11"/></svg>
+        DBMS — Infosys Springboard
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer>
+    <span class="footer-left">Harish Veeramani K · Kovilpatti, Tamil Nadu</span>
+    <div class="footer-links">
+      <a href="mailto:harishveeramanik2005@gmail.com">Email</a>
+      <a href="https://www.linkedin.com/in/harish-veeramani-2b0965320" target="_blank" rel="noopener">LinkedIn</a>
+      <a href="https://github.com/2312019" target="_blank" rel="noopener">GitHub</a>
+    </div>
+  </footer>
+
+</div>
+</body>
+</html>
